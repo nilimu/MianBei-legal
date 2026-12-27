@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html
+  lang="zh-Hant"
+  data-active-lang="zh"
+  data-title-zh="開啟本集單字卡包｜免背單字"
+  data-title-en="Open Episode Deck | MianBei"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>開啟本集單字卡包｜免背單字</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/lang.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-badge">免</span>
+          <span>免背單字</span>
+        </a>
+        <div class="header-controls">
+          <nav class="nav-links" aria-label="Legal Navigation">
+            <a href="/">
+              <span data-lang="zh">客服支援</span>
+              <span data-lang="en">Support</span>
+            </a>
+            <a href="/privacy">
+              <span data-lang="zh">隱私權政策</span>
+              <span data-lang="en">Privacy</span>
+            </a>
+            <a href="/terms">
+              <span data-lang="zh">服務條款</span>
+              <span data-lang="en">Terms</span>
+            </a>
+          </nav>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-set-lang="zh">繁體中文</button>
+            <button type="button" class="lang-btn" data-set-lang="en">English</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-card">
+        <span class="eyebrow">
+          <span data-lang="zh">影片專屬單字卡包</span>
+          <span data-lang="en">Video Episode Deck</span>
+        </span>
+
+        <div data-lang="zh">
+          <h1>在「免背單字」開啟本集卡包</h1>
+          <p>
+            如果你已經在手機安裝免背單字應用程式，點擊下方按鈕即可直接打開這一集影片的專屬單字卡包。
+          </p>
+          <p class="meta-line" id="episode-meta-zh"></p>
+        </div>
+
+        <div data-lang="en">
+          <h1>Open this episode deck in MianBei</h1>
+          <p>
+            If you already have the MianBei app installed on your phone, tap the button below to jump straight to this episode's vocabulary deck.
+          </p>
+          <p class="meta-line" id="episode-meta-en"></p>
+        </div>
+
+        <div class="hero-actions" style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="primary-cta" id="open-app-cta" href="wordkeep://video">
+            <span data-lang="zh">在 App 中開啟卡包 →</span>
+            <span data-lang="en">Open in MianBei App →</span>
+          </a>
+          <a
+            class="nav-card"
+            style="padding: 11px 18px; display: inline-flex; align-items: center; border-radius: 999px; font-weight: 700; font-size: 14px;"
+            href="https://www.youtube.com/@%E5%85%8D%E8%83%8C%E8%8B%B1%E6%96%87"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-lang="zh">前往「免背英文」頻道</span>
+            <span data-lang="en">Visit @免背英文 on YouTube</span>
+          </a>
+        </div>
+
+        <div class="callout" style="margin-top: 20px;">
+          <div data-lang="zh">
+            <strong>還沒安裝免背單字嗎？</strong><br />
+            App 正在籌備上架 Apple App Store 與 Google Play。正式推出後，你可以從這個頁面直接下載安裝，安裝完成後再掃一次影片二維碼就能一鍵領取本集卡包！
+          </div>
+          <div data-lang="en">
+            <strong>Don't have MianBei yet?</strong><br />
+            The app is launching soon on the Apple App Store and Google Play. Once available, you'll be able to download it right here and scan the video QR code again to claim this deck in one tap.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        © 2026 免背單字 · Operated by TANG, CHI-SHIUN ·
+        <a href="/privacy">Privacy</a> ·
+        <a href="/terms">Terms</a> ·
+        <a href="/account-deletion">Account Deletion</a>
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        var path = window.location.pathname || "";
+        var match = path.match(/^\/video\/([^\/?#]+)/);
+        var slug = "";
+        if (match && match[1] && match[1] !== "index.html") {
+          try {
+            slug = decodeURIComponent(match[1]).replace(/[^a-zA-Z0-9._-]/g, "");
+          } catch (e) {
+            slug = "";
+          }
+        }
+        var openCta = document.getElementById("open-app-cta");
+        var metaZh = document.getElementById("episode-meta-zh");
+        var metaEn = document.getElementById("episode-meta-en");
+        if (slug) {
+          if (openCta) {
+            openCta.setAttribute("href", "wordkeep://video/" + encodeURIComponent(slug));
+          }
+          if (metaZh) {
+            metaZh.textContent = "集數代碼：" + slug;
+          }
+          if (metaEn) {
+            metaEn.textContent = "Episode ID: " + slug;
+          }
+        } else {
+          if (metaZh) {
+            metaZh.textContent = "請從「免背英文」影片結尾掃描專屬二維碼以直達對應集數。";
+          }
+          if (metaEn) {
+            metaEn.textContent = "Scan the QR code at the end of any @免背英文 episode to jump directly to its deck.";
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
