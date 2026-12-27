@@ -1,5 +1,5 @@
 (function () {
-  const STORAGE_KEY = "wordkeep_legal_lang";
+  const STORAGE_KEY = "mianbei_legal_lang";
 
   function normalizeLang(value) {
     if (!value) return null;
